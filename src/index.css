@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 230 68% 5%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 50% 8%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 50% 8%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 262 83% 66%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 189 94% 53%;
+    --secondary-foreground: 220 50% 8%;
+
+    --muted: 222 47% 11%;
+    --muted-foreground: 218 11% 65%;
+
+    --accent: 189 94% 53%;
+    --accent-foreground: 220 50% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 222 47% 11%;
+    --input: 222 47% 11%;
+    --ring: 262 83% 66%;
+
+    --radius: 0.75rem;
+
+    /* Custom premium tokens */
+    --glow-purple: 262 83% 66%;
+    --glow-teal: 189 94% 53%;
+    --glow-cyan: 189 94% 53%;
+    --accent-warm: 25 95% 53%;
+    --accent-magenta: 330 81% 60%;
+    
+    --gradient-dark: linear-gradient(135deg, hsl(230 68% 4%) 0%, hsl(220 50% 6%) 50%, hsl(230 68% 5%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 50% 10% / 0.8) 0%, hsl(220 50% 7% / 0.6) 100%);
+    --gradient-glow: linear-gradient(135deg, hsl(var(--primary) / 0.15) 0%, hsl(var(--secondary) / 0.1) 100%);
+    --gradient-hero: radial-gradient(ellipse at 30% 20%, hsl(262 83% 20% / 0.3) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, hsl(189 94% 20% / 0.2) 0%, transparent 50%);
+    --gradient-primary: linear-gradient(135deg, hsl(262 83% 66%) 0%, hsl(189 94% 53%) 100%);
+    
+    --glass-bg: hsl(220 50% 10% / 0.6);
+    --glass-border: hsl(222 47% 18% / 0.5);
+    --glass-highlight: hsl(210 20% 98% / 0.05);
+
+    --shadow-glow-sm: 0 0 20px hsl(var(--primary) / 0.2);
+    --shadow-glow-md: 0 0 40px hsl(var(--primary) / 0.25);
+    --shadow-glow-lg: 0 4px 60px hsl(var(--primary) / 0.3);
+    --shadow-card: 0 8px 32px hsl(230 68% 4% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gradient-dark);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-500;
+  }
+
+  .glass-panel-hover:hover {
+    background: hsl(220 50% 12% / 0.7);
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: var(--shadow-glow-sm);
+    transform: translateY(-4px);
+  }
+
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.5), hsl(var(--secondary) / 0.5));
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .glow-border:hover::before {
+    opacity: 1;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 50%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-primary-glow {
+    @apply relative overflow-hidden bg-primary text-primary-foreground px-8 py-4 rounded-xl font-medium transition-all duration-300;
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .btn-primary-glow:hover {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-glow {
+    @apply relative bg-transparent border border-border text-foreground px-8 py-4 rounded-xl font-medium transition-all duration-300;
+  }
+
+  .btn-outline-glow:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.2);
+    background: hsl(var(--primary) / 0.05);
+  }
+
+  .metric-bar {
+    @apply h-2 rounded-full bg-muted overflow-hidden;
+  }
+
+  .metric-bar-fill {
+    @apply h-full rounded-full transition-all ease-out;
+    background: var(--gradient-primary);
+  }
+
+  .pill-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300;
+    background: hsl(var(--muted) / 0.5);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .pill-badge:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.15);
+  }
+
+  .section-spacing {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  .container-narrow {
+    @apply max-w-6xl mx-auto px-6;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-6;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fadeUp 0.8s ease-out 0.1s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fadeUp 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-up-delay-3 {
+    animation: fadeUp 0.8s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+
+  .animate-blur-in {
+    animation: blurIn 1s ease-out forwards;
+  }
+
+  .animate-glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background-size: 200% 100%;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blurIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.4);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Particle background */
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: hsl(var(--primary) / 0.4);
+  border-radius: 50%;
+  animation: particleFloat 8s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-100px) translateX(50px);
+    opacity: 0.8;
+  }
+}
